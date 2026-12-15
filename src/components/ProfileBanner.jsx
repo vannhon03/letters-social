@@ -11,7 +11,7 @@ function ProfileBanner({ totalPosts }) {
       <div className="profile-info">
         <img
           className="profile-avatar"
-          src="/public/images/image.png"
+          src="./images/image.png"
           alt="Avatar cá nhân"
         />
         <div className="profile-details">

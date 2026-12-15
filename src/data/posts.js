@@ -3,7 +3,7 @@ export const initialPosts = [
     id: 1,
     author: "Nguyễn Minh Anh",
     // [THÊM MỚI] Ảnh đại diện tự động theo tên
-    avatar: "/public/images/bao.png",
+    avatar: "./images/bao.png",
     time: "08:30",
     content: "Hôm nay bắt đầu học React!",
     likes: 4,
@@ -15,7 +15,7 @@ export const initialPosts = [
   {
     id: 2,
     author: "Trần Quốc Bảo",
-    avatar: "/public/images/dog.png",
+    avatar: "./images/dog.png",
     time: "09:15",
     content: "Mình vừa tạo Component đầu tiên.",
     likes: 7,
@@ -24,7 +24,7 @@ export const initialPosts = [
   {
     id: 3,
     author: "Lê Hoài Nam",
-    avatar: "/public/images/meo.png",
+    avatar: "./images/meo.png",
     time: "10:00",
     content: "Props giúp tái sử dụng giao diện.",
     likes: 2,
@@ -33,7 +33,7 @@ export const initialPosts = [
   {
     id: 4,
     author: "Phạm Thu Hà",
-    avatar: "/public/images/nai.png",
+    avatar: "./images/nai.png",
     time: "11:20",
     content: "State thay đổi, giao diện cập nhật.",
     likes: 9,
@@ -44,7 +44,7 @@ export const initialPosts = [
   {
     id: 5,
     author: "Võ Gia Huy",
-    avatar: "/public/images/panda.png",
+    avatar: "./images/panda.png",
     time: "13:45",
     content: "Cùng xây dựng Letters Social Mini!",
     likes: 3,
