@@ -1,0 +1,661 @@
+* {
+  box-sizing: border-box;
+}
+
+/* [THÊM MỚI] Bộ màu Sáng (Vibe Biển - Bầu trời - Công nghệ) */
+:root {
+  --bg: #f0f9ff;
+  --card: #ffffff;
+  --text: #1e293b;
+  --muted: #64748b;
+  --primary: #0ea5e9;
+  --primary-hover: #0284c7;
+  --border: #bae6fd;
+  --comment-bg: #f8fafc;
+  --footer-bg: #e0f2fe;
+}
+
+/* [THÊM MỚI] Bộ màu Tối (Dark Mode Công nghệ) */
+.app-wrapper.dark {
+  --bg: #0f172a;
+  --card: #1e293b;
+  --text: #f1f5f9;
+  --muted: #94a3b8;
+  --primary: #38bdf8;
+  --primary-hover: #0ea5e9;
+  --border: #334155;
+  --comment-bg: #0f172a;
+  --footer-bg: #020617;
+}
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", Arial, sans-serif;
+}
+
+.app-wrapper {
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--text);
+  transition: background 0.3s ease, color 0.3s ease;
+}
+
+.header {
+  background: linear-gradient(135deg, #0284c7, #0ea5e9, #06b6d4);
+  color: white;
+  padding: 10px 20px; /* Thu hẹp khoảng cách trên dưới */
+  box-shadow: 0 3px 10px rgba(2, 132, 199, 0.25);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.header-inner {
+  width: 100%; /* Dàn sát 2 mép trái - phải */
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.header-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+/* Logo LSM kiểu biểu tượng Facebook */
+.logo-lsm {
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  background: white;
+  color: #0284c7;
+  font-weight: 900;
+  font-size: 0.95rem;
+  letter-spacing: -0.5px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
+  flex-shrink: 0;
+}
+
+.header h1 {
+  margin: 0;
+  font-size: 1.25rem;
+  line-height: 1.2;
+}
+
+.header p {
+  margin: 0;
+  opacity: 0.9;
+  font-size: 0.8rem;
+}
+
+/* === [THÊM MỚI] SIDEBAR MENU BÊN TRÁI === */
+.sidebar {
+  position: fixed;
+  top: 76px;
+  left: 14px;
+  width: 56px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 8px;
+  box-shadow: 0 4px 14px rgba(14, 165, 233, 0.15);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  transition: width 0.25s ease;
+  z-index: 90;
+}
+
+.sidebar.open {
+  width: 195px;
+}
+
+.sidebar-toggle,
+.menu-item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: transparent;
+  color: var(--text);
+  padding: 10px;
+  border-radius: 10px;
+  font-size: 0.95rem;
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+.sidebar-toggle {
+  background: rgba(14, 165, 233, 0.12);
+  color: var(--primary);
+}
+
+.sidebar-toggle:hover,
+.menu-item:hover {
+  background: rgba(14, 165, 233, 0.2);
+}
+
+.sidebar-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+/* === [THÊM MỚI] THANH STORY KIỂU INSTAGRAM === */
+.story-wrapper {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 14px 16px;
+  margin-bottom: 18px;
+  box-shadow: 0 2px 10px rgba(14, 165, 233, 0.08);
+}
+
+.story-bar {
+  display: flex;
+  gap: 16px;
+  overflow-x: auto;
+  padding-bottom: 4px;
+}
+
+.story-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  flex-shrink: 0;
+  width: 74px;
+}
+
+.story-ring {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  padding: 3px;
+  background: linear-gradient(45deg, #0ea5e9, #06b6d4, #fb923c, #f43f5e);
+  transition: transform 0.2s ease;
+}
+
+.story-item:hover .story-ring {
+  transform: scale(1.07);
+}
+
+.story-ring img {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid var(--card);
+  background: #e0f2fe;
+}
+
+.story-name {
+  font-size: 0.78rem;
+  color: var(--text);
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  width: 100%;
+}
+
+/* Modal xem Story */
+.story-modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 200;
+  padding: 16px;
+}
+
+.story-modal-card {
+  width: 100%;
+  max-width: 380px;
+  background: linear-gradient(135deg, #0284c7, #0ea5e9, #22d3ee);
+  color: white;
+  border-radius: 18px;
+  padding: 18px;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+}
+
+.story-modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+}
+
+.story-time {
+  font-size: 0.78rem;
+  opacity: 0.85;
+}
+
+.story-modal-body {
+  min-height: 160px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  font-size: 1.25rem;
+  font-weight: 600;
+  padding: 12px;
+}
+
+/* === [THÊM MỚI] NÚT & BẢNG TIN NHẮN GÓC DƯỚI PHẢI === */
+.chat-widget {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  z-index: 150;
+}
+
+.chat-pill {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  background: var(--card);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 10px 16px;
+  box-shadow: 0 6px 20px rgba(14, 165, 233, 0.25);
+}
+
+.chat-pill:hover {
+  background: var(--comment-bg);
+}
+
+.chat-pill-avatars {
+  display: flex;
+}
+
+.chat-pill-avatars img {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: 2px solid var(--card);
+  margin-left: -8px;
+  background: #e0f2fe;
+}
+
+.chat-box {
+  width: 320px;
+  height: 400px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.chat-header {
+  background: linear-gradient(135deg, #0284c7, #0ea5e9);
+  color: white;
+  padding: 12px 14px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.chat-header-user {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.chat-back,
+.close-btn {
+  background: rgba(255, 255, 255, 0.2);
+  color: white;
+  padding: 4px 10px;
+  border-radius: 8px;
+}
+
+.chat-list {
+  flex: 1;
+  overflow-y: auto;
+  padding: 8px;
+}
+
+.chat-user-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.chat-user-row:hover {
+  background: var(--comment-bg);
+}
+
+.chat-user-row img {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: #e0f2fe;
+}
+
+.chat-user-info {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.chat-user-info span {
+  font-size: 0.82rem;
+  color: var(--muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.chat-room {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.chat-messages {
+  flex: 1;
+  overflow-y: auto;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.msg-bubble {
+  background: var(--comment-bg);
+  padding: 8px 12px;
+  border-radius: 12px;
+  font-size: 0.9rem;
+  max-width: 85%;
+  align-self: flex-start;
+}
+
+.msg-bubble.me {
+  background: var(--primary);
+  color: white;
+  align-self: flex-end;
+}
+
+.chat-input {
+  display: flex;
+  gap: 6px;
+  padding: 10px;
+  border-top: 1px solid var(--border);
+}
+
+.chat-input input {
+  flex: 1;
+  padding: 8px 10px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--comment-bg);
+  color: var(--text);
+  outline: none;
+}
+
+.header h1 {
+  margin: 0 0 4px;
+  font-size: 1.6rem;
+}
+
+.header p {
+  margin: 0;
+  opacity: 0.9;
+  font-size: 0.95rem;
+}
+
+.theme-btn {
+  background: rgba(255, 255, 255, 0.2);
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  color: white;
+  font-weight: 600;
+}
+
+.theme-btn:hover {
+  background: rgba(255, 255, 255, 0.32);
+}
+
+.page {
+  max-width: 760px;
+  margin: 24px auto;
+  padding: 0 16px;
+  min-height: 70vh;
+}
+
+/* [THÊM MỚI] Khung Profile kiểu Facebook */
+.profile-card {
+  background: var(--card);
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  box-shadow: 0 4px 14px rgba(14, 165, 233, 0.12);
+  margin-bottom: 20px;
+}
+
+.profile-cover {
+  height: 150px;
+  background: url("/public/images/bia.avif") center/cover no-repeat;
+  position: relative;
+  display: flex;
+  justify-content: flex-end;
+  align-items: flex-start;
+  padding: 14px;
+}
+
+.cover-badge {
+  background: rgba(255, 255, 255, 0.22);
+  backdrop-filter: blur(6px);
+  color: white;
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.profile-info {
+  padding: 0 22px 20px;
+  display: flex;
+  align-items: flex-end;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+
+.profile-avatar {
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  border: 4px solid var(--card);
+  background: #e0f2fe;
+  margin-top: -50px;
+  position: relative;
+  z-index: 2;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+}
+
+.profile-details {
+  flex: 1;
+  padding-top: 10px;
+}
+
+.profile-details h2 {
+  margin: 0 0 6px;
+  color: var(--primary);
+}
+
+.profile-bio {
+  margin: 0 0 8px;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.profile-stats {
+  display: flex;
+  gap: 10px;
+  font-size: 0.9rem;
+  color: var(--text);
+}
+
+.toolbar {
+  margin-bottom: 14px;
+}
+
+.feed {
+  margin-top: 12px;
+}
+
+/* Thẻ bài viết */
+.post-card {
+  background: var(--card);
+  border-radius: 14px;
+  padding: 18px;
+  margin: 14px 0;
+  border: 1px solid var(--border);
+  box-shadow: 0 2px 10px rgba(14, 165, 233, 0.08);
+}
+
+.post-meta,
+.post-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.author-box {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.post-avatar {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: #e0f2fe;
+  border: 2px solid var(--primary);
+}
+
+.post-meta span {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.post-content {
+  margin: 14px 0;
+  line-height: 1.5;
+}
+
+.post-stats {
+  display: flex;
+  gap: 16px;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+.action-buttons {
+  display: flex;
+  gap: 8px;
+}
+
+button {
+  background: var(--primary);
+  color: white;
+  border: 0;
+  border-radius: 8px;
+  padding: 9px 15px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: background 0.2s ease, transform 0.15s ease;
+}
+
+button:hover {
+  background: var(--primary-hover);
+}
+
+button:active {
+  transform: scale(0.96);
+}
+
+.btn-secondary {
+  background: transparent;
+  color: var(--primary);
+  border: 1px solid var(--primary);
+}
+
+.btn-secondary:hover {
+  background: rgba(14, 165, 233, 0.12);
+}
+
+/* [THÊM MỚI] Khung bình luận */
+.comment-section {
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px dashed var(--border);
+}
+
+.comment-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.comment-item {
+  background: var(--comment-bg);
+  padding: 8px 12px;
+  border-radius: 8px;
+  font-size: 0.92rem;
+}
+
+.no-comment {
+  margin: 0;
+  font-size: 0.88rem;
+  color: var(--muted);
+  font-style: italic;
+}
+
+.comment-input-box {
+  display: flex;
+  gap: 8px;
+}
+
+.comment-input-box input {
+  flex: 1;
+  padding: 9px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--comment-bg);
+  color: var(--text);
+  outline: none;
+}
+
+.comment-input-box input:focus {
+  border-color: var(--primary);
+}
+
+.footer {
+  text-align: center;
+  padding: 20px;
+  background: var(--footer-bg);
+  color: var(--muted);
+  font-size: 0.9rem;
+  margin-top: 30px;
+}
