@@ -4,7 +4,7 @@ import Sidebar from "./components/Sidebar";         // [THÊM MỚI]
 import StoryBar from "./components/StoryBar";       // [THÊM MỚI]
 import ProfileBanner from "./components/ProfileBanner"; // [THÊM MỚI]
 import NewsFeed from "./components/NewsFeed";
-import ChatWidget from "./components/ChatWidget";   // [THÊM MỚI]
+// import ChatWidget from "./components/ChatWidget";   // [THÊM MỚI]
 import Footer from "./components/Footer";
 import { initialPosts } from "./data/posts";
 
@@ -14,7 +14,7 @@ function App() {
   // [THÊM MỚI] State quản lý chế độ Tối / Sáng
   const [darkMode, setDarkMode] = useState(false);
   // [THÊM MỚI] State đóng/mở bảng tin nhắn
-  const [isChatOpen, setIsChatOpen] = useState(false);
+  // const [isChatOpen, setIsChatOpen] = useState(false);
 
   console.log("Render App");
 
@@ -61,7 +61,7 @@ function App() {
         onToggleFeed={() => setShowFeed(prev => !prev)}
         darkMode={darkMode}
         onToggleTheme={handleToggleTheme}
-        onOpenChat={() => setIsChatOpen(prev => !prev)}
+        // onOpenChat={() => setIsChatOpen(prev => !prev)}
       />
 
       <main className="page">
@@ -86,11 +86,11 @@ function App() {
         )}
       </main>
       {/* [THÊM MỚI] Nút Tin nhắn & Bảng nhắn tin nổi góc dưới phải */}
-      <ChatWidget
+      {/* <ChatWidget
         posts={posts}
         isOpen={isChatOpen}
         onToggle={() => setIsChatOpen(prev => !prev)}
-      />
+      /> */}
 
       <Footer />
     </div>

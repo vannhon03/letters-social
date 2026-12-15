@@ -1,7 +1,7 @@
 import { useState } from "react";
 
 // [THÊM MỚI] Thanh menu bên trái có thể bấm mở ra / thu vào
-function Sidebar({ showFeed, onToggleFeed, darkMode, onToggleTheme, onOpenChat }) {
+function Sidebar({ showFeed, onToggleFeed, darkMode, onToggleTheme }) {
   const [isOpen, setIsOpen] = useState(false);
 
   return (
@@ -34,10 +34,10 @@ function Sidebar({ showFeed, onToggleFeed, darkMode, onToggleTheme, onOpenChat }
           )}
         </button>
 
-        <button className="menu-item" onClick={onOpenChat}>
+        {/* <button className="menu-item" onClick={onOpenChat}>
           <span>✈️</span>
           {isOpen && <span className="menu-label">Tin nhắn</span>}
-        </button>
+        </button> */}
 
         <button className="menu-item" onClick={onToggleTheme}>
           <span>{darkMode ? "☀️" : "🌙"}</span>
